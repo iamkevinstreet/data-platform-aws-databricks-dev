@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- **Permitted hours.** Every workflow job starts with the toolkit's hours check (utils v0.8.3) and
+  has a timeout, so nothing starts when it could still be running on a weekday between 7:00 AM and
+  5:00 PM in Chicago. Dependabot's weekly updates open on Saturday at 6:00 AM, Chicago time.
+  CodeQL's scan and the sign-off check are left out, as a security control and a check that builds
+  nothing.
+- **Dependency licences.** A new CI job, `licences`, installs every dependency group and lists the
+  licence each dependency declares, direct and transitive, failing on one outside the allowed list
+  that no person has reviewed. `config/licences.toml` records what was reviewed and what waits, when
+  anything is. Nothing here needed a review.
+- **Sign-offs.** A pull request from another person needs each commit signed off under the Developer
+  Certificate of Origin, version 1.1, now in `DCO`. The `dco` workflow checks it, and the README
+  says what a sign-off is and what it is not.
+- **filelock, 4.2.10 to 4.3.2,** past 17 advisories published against it since the last run of the
+  audit, all mended by 4.3.0. Nothing else in the lockfile moves, and the audit passes again.
 - **Snowflake's row in the pairings table** says a paid account, where it said a trial: about
   $13.50 a month for both projects' daily runs, under a quota of 7 credits where it was 20, as
   data-platform-aws-snowflake's own table now reads.
